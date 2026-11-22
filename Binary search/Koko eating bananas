@@ -1,0 +1,62 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Solution {
+public:
+
+    long long calculateHours(vector<int>& nums, int k) {
+
+        long long hours = 0;
+
+        for (int i = 0; i < nums.size(); i++) {
+
+            hours += (nums[i] + k - 1) / k;
+        }
+
+        return hours;
+    }
+
+    int minEatingSpeed(vector<int>& nums, int h) {
+
+        int low = 1;
+        int high = *max_element(nums.begin(), nums.end());
+
+        int ans = high;
+
+        while (low <= high) {
+
+            int mid = low + (high - low) / 2;
+
+            long long totalHours = calculateHours(nums, mid);
+
+            if (totalHours <= h) {
+
+                ans = mid;
+                high = mid - 1;
+            }
+            else {
+
+                low = mid + 1;
+            }
+        }
+
+        return ans;
+    }
+};
+
+int main() {
+
+    vector<int> nums = {3, 6, 7, 11};
+    int h = 8;
+
+    Solution obj;
+
+    cout << "Minimum eating speed: "
+         << obj.minEatingSpeed(nums, h);
+
+    return 0;
+}
+// Time Complexity: (O(n *log(max)))
+// Space Complexity: (O(1)) auxiliary space.
