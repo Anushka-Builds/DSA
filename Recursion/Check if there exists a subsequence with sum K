@@ -1,0 +1,33 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool solve(int index, int sum, vector<int>& arr, int K) {
+
+    // Base case
+    if (index == arr.size()) {
+        return sum == K;
+    }
+
+    // Pick the current element
+    bool pick = solve(index + 1, sum + arr[index], arr, K);
+
+    // Do not pick the current element
+    bool notPick = solve(index + 1, sum, arr, K);
+
+    return pick || notPick;
+}
+
+int main() {
+
+    vector<int> arr = {1, 2, 3, 4, 5};
+    int K = 8;
+
+    if (solve(0, 0, arr, K)) {
+        cout << "true";
+    }
+    else {
+        cout << "false";
+    }
+
+    return 0;
+}
