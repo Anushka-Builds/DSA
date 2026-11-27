@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void generate(int n, string current, vector<string>& ans) {
+
+    // Base case
+    if (current.size() == n) {
+        ans.push_back(current);
+        return;
+    }
+
+    // Choice 1: Add 0
+    generate(n, current + '0', ans);
+
+    // Choice 2: Add 1 only if previous character is not 1
+    if (current.empty() || current.back() != '1') {
+        generate(n, current + '1', ans);
+    }
+}
+
+vector<string> generateBinaryStrings(int n) {
+
+    vector<string> ans;
+
+    generate(n, "", ans);
+
+    return ans;
+}
+
+int main() {
+
+    int n = 3;
+
+    vector<string> ans = generateBinaryStrings(n);
+
+    for (string s : ans) {
+        cout << s << " ";
+    }
+
+    return 0;
+}
+// Complexity	Value
+Time	(O(n times F(n)))
+Output space	(O(n times F(n)))
+Recursion depth	(O(n))
