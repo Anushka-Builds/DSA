@@ -1,0 +1,15 @@
+vector<int> printLinkedList(Node* head) {
+    vector<int> ans;
+
+    Node* temp = head;
+
+    while (temp != NULL) {
+        ans.push_back(temp->data);
+
+        temp = temp->next;
+    }
+
+    return ans;
+}
+// Time Complexity: (O(N)) 
+// Space Complexity: (O(N))
