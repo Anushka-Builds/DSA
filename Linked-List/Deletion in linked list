@@ -1,0 +1,140 @@
+
+#include <iostream>
+using namespace std;
+
+// Structure of a Linked List Node
+class Node {
+public:
+    int data;
+    Node* next;
+
+    Node(int val) {
+        data = val;
+        next = NULL;
+    }
+};
+
+// Function to print the Linked List
+void printList(Node* head) {
+    Node* temp = head;
+
+    while (temp != NULL) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
+
+    cout << "NULL" << endl;
+}
+
+// 1. Delete the Head Node
+Node* deleteHead(Node* head) {
+
+    if (head == NULL)
+        return NULL;
+
+    Node* temp = head;
+    head = head->next;
+
+    delete temp;
+
+    return head;
+}
+
+// 2. Delete the Tail Node
+Node* deleteTail(Node* head) {
+
+    if (head == NULL || head->next == NULL) {
+        delete head;
+        return NULL;
+    }
+
+    Node* temp = head;
+
+    while (temp->next->next != NULL) {
+        temp = temp->next;
+    }
+
+    Node* last = temp->next;
+
+    temp->next = NULL;
+
+    delete last;
+
+    return head;
+}
+
+// 3. Delete Node at a Given Position (1-based)
+Node* deleteAtPosition(Node* head, int pos) {
+
+    if (head == NULL || pos <= 0)
+        return head;
+
+    if (pos == 1) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        return head;
+    }
+
+    Node* temp = head;
+
+    for (int i = 1; i < pos - 1 && temp != NULL; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL || temp->next == NULL)
+        return head;
+
+    Node* delNode = temp->next;
+
+    temp->next = delNode->next;
+
+    delete delNode;
+
+    return head;
+}
+
+// Main Function
+int main() {
+
+    // Creating Linked List
+    Node* head = new Node(10);
+    head->next = new Node(20);
+    head->next->next = new Node(30);
+    head->next->next->next = new Node(40);
+    head->next->next->next->next = new Node(50);
+
+    cout << "Original Linked List: ";
+    printList(head);
+
+    // Delete Head
+    head = deleteHead(head);
+
+    cout << "After deleting Head: ";
+    printList(head);
+
+    // Delete Tail
+    head = deleteTail(head);
+
+    cout << "After deleting Tail: ";
+    printList(head);
+
+    // Delete at Position 2
+    head = deleteAtPosition(head, 2);
+
+    cout << "After deleting at Position 2: ";
+    printList(head);
+
+    // Free remaining nodes
+    while (head != NULL) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    return 0;
+}
+// Operation	Time Complexity
+// Delete head	O(1)
+// Delete tail	O(N)
+// Delete at position	O(N)
