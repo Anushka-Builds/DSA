@@ -1,0 +1,129 @@
+
+#include <iostream>
+using namespace std;
+
+// Structure of a Linked List Node
+class Node {
+public:
+    int data;
+    Node* next;
+
+    Node(int val) {
+        data = val;
+        next = NULL;
+    }
+};
+
+// Function to print Linked List
+void printList(Node* head) {
+    Node* temp = head;
+
+    while (temp != NULL) {
+        cout << temp->data << " -> ";
+        temp = temp->next;
+    }
+
+    cout << "NULL" << endl;
+}
+
+// 1. Insert at Beginning
+Node* insertHead(Node* head, int val) {
+
+    Node* newNode = new Node(val);
+
+    newNode->next = head;
+
+    head = newNode;
+
+    return head;
+}
+
+// 2. Insert at End
+Node* insertTail(Node* head, int val) {
+
+    Node* newNode = new Node(val);
+
+    if (head == NULL)
+        return newNode;
+
+    Node* temp = head;
+
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+
+    temp->next = newNode;
+
+    return head;
+}
+
+// 3. Insert at Given Position (1-based)
+Node* insertAtPosition(Node* head, int val, int pos) {
+
+    if (pos <= 0)
+        return head;
+
+    if (pos == 1) {
+        return insertHead(head, val);
+    }
+
+    Node* temp = head;
+
+    for (int i = 1; i < pos - 1 && temp != NULL; i++) {
+        temp = temp->next;
+    }
+
+    if (temp == NULL)
+        return head;
+
+    Node* newNode = new Node(val);
+
+    newNode->next = temp->next;
+
+    temp->next = newNode;
+
+    return head;
+}
+
+// Main Function
+int main() {
+
+    // Creating Linked List
+    Node* head = new Node(10);
+    head->next = new Node(20);
+    head->next->next = new Node(30);
+
+    cout << "Original Linked List: ";
+    printList(head);
+
+    // Insert at Beginning
+    head = insertHead(head, 5);
+
+    cout << "After Inserting at Head: ";
+    printList(head);
+
+    // Insert at End
+    head = insertTail(head, 40);
+
+    cout << "After Inserting at Tail: ";
+    printList(head);
+
+    // Insert at Position 3
+    head = insertAtPosition(head, 25, 3);
+
+    cout << "After Inserting at Position 3: ";
+    printList(head);
+
+    // Free allocated memory
+    while (head != NULL) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    return 0;
+}
+// Operation	Time
+// Insert at Head	O(1)
+// Insert at Position	O(N)
+// Insert at Tail	O(N)
