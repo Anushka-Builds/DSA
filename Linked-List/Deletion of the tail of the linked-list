@@ -1,0 +1,35 @@
+Node* deleteTail(Node* head) {
+
+    // Case 1: Empty linked list
+    if (head == NULL) {
+        return NULL;
+    }
+
+    // Case 2: Only one node
+    if (head->next == NULL) {
+        delete head;
+        return NULL;
+    }
+
+    // Case 3: Multiple nodes
+    Node* temp = head;
+
+    // Reach the second-last node
+    while (temp->next->next != NULL) {
+        temp = temp->next;
+    }
+
+    // Store the last node
+    Node* last = temp->next;
+
+    // Disconnect the last node
+    temp->next = NULL;
+
+    // Delete the last node
+    delete last;
+
+    return head;
+}
+// Complexity	Value	Reason
+// Time	O(N)	Traversal to second-last node
+// Space	O(1)	Only temporary pointers used
