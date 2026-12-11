@@ -46,3 +46,6 @@ int main() {
 
     return 0;
 }
+// Complexity	Value	Reason
+// Time	O(N)	In the worst case, we visit every node
+// Auxiliary Space	O(1)	We use only one temporary pointer
