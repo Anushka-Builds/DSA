@@ -159,3 +159,7 @@ int main() {
 
     return 0;
 }
+// Operation	Time	Auxiliary Space
+// Delete Head	O(1)	O(1)
+// Delete Tail	O(N)	O(1)
+// Delete at Position	O(N)	O(1)
