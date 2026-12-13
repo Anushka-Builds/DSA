@@ -1,0 +1,142 @@
+
+#include <iostream>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* prev;
+    Node* next;
+
+    Node(int val) {
+        data = val;
+        prev = NULL;
+        next = NULL;
+    }
+};
+
+// Print Doubly Linked List
+void printList(Node* head) {
+    Node* temp = head;
+
+    while (temp != NULL) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+
+    cout << endl;
+}
+
+// Insert at Head
+Node* insertAtHead(Node* head, int X) {
+
+    Node* newNode = new Node(X);
+
+    if (head == NULL) {
+        return newNode;
+    }
+
+    newNode->next = head;
+    head->prev = newNode;
+
+    head = newNode;
+
+    return head;
+}
+
+// Insert at Tail
+Node* insertAtTail(Node* head, int X) {
+
+    Node* newNode = new Node(X);
+
+    if (head == NULL) {
+        return newNode;
+    }
+
+    Node* temp = head;
+
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+
+    temp->next = newNode;
+    newNode->prev = temp;
+
+    return head;
+}
+
+// Insert at Given Position (1-based)
+Node* insertAtPosition(Node* head, int X, int k) {
+
+    if (k <= 0) {
+        return head;
+    }
+
+    if (k == 1) {
+        return insertAtHead(head, X);
+    }
+
+    Node* temp = head;
+    int count = 1;
+
+    while (temp != NULL && count < k - 1) {
+        temp = temp->next;
+        count++;
+    }
+
+    if (temp == NULL) {
+        return head;
+    }
+
+    Node* newNode = new Node(X);
+    Node* front = temp->next;
+
+    newNode->prev = temp;
+    newNode->next = front;
+
+    temp->next = newNode;
+
+    if (front != NULL) {
+        front->prev = newNode;
+    }
+
+    return head;
+}
+
+int main() {
+
+    Node* head = new Node(10);
+    head = insertAtTail(head, 20);
+    head = insertAtTail(head, 30);
+
+    cout << "Original List: ";
+    printList(head);
+
+    head = insertAtHead(head, 5);
+
+    cout << "After inserting at head: ";
+    printList(head);
+
+    head = insertAtTail(head, 40);
+
+    cout << "After inserting at tail: ";
+    printList(head);
+
+    head = insertAtPosition(head, 25, 4);
+
+    cout << "After inserting at position 4: ";
+    printList(head);
+
+    // Free allocated memory
+    while (head != NULL) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    return 0;
+}
+// Operation	Time Complexity	Auxiliary Space
+// Insert at Head	O(1)	O(1)
+// Insert at Tail	O(N)	O(1)
+// Insert at Position	O(N)	O(1)
