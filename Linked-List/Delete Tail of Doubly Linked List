@@ -15,7 +15,6 @@ public:
     }
 };
 
-// Delete Tail
 Node* deleteTail(Node* head) {
 
     if (head == NULL) {
@@ -42,7 +41,6 @@ Node* deleteTail(Node* head) {
     return head;
 }
 
-// Print DLL
 void printList(Node* head) {
 
     Node* temp = head;
@@ -57,7 +55,6 @@ void printList(Node* head) {
 
 int main() {
 
-    // Create DLL
     Node* head = new Node(10);
     Node* second = new Node(20);
     Node* third = new Node(30);
@@ -75,13 +72,11 @@ int main() {
     cout << "Original DLL: ";
     printList(head);
 
-    // Delete tail
     head = deleteTail(head);
 
     cout << "After deleting tail: ";
     printList(head);
 
-    // Free remaining memory
     while (head != NULL) {
         Node* temp = head;
         head = head->next;
@@ -90,3 +85,6 @@ int main() {
 
     return 0;
 }
+// Complexity	Value	Reason
+// Time	O(N)	Traversal is required to reach the last node
+// Auxiliary Space	O(1)	Only temporary pointers are used
