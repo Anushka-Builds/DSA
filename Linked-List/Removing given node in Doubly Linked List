@@ -80,3 +80,5 @@ int main() {
 
     return 0;
 }
+// Time: O(1) — no traversal is needed.
+// Auxiliary space: O(1) — only a fixed number of pointers are used.
