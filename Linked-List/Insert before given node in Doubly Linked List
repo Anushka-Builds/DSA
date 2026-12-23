@@ -15,47 +15,26 @@ public:
     }
 };
 
-Node* insertBeforeKth(Node* head, int X, int K) {
+Node* insertBeforeNode(Node* node, int X) {
 
-    if (K <= 0) {
-        return head;
-    }
-
-    if (K == 1) {
-        Node* newNode = new Node(X);
-
-        newNode->next = head;
-
-        if (head != nullptr) {
-            head->back = newNode;
-        }
-
-        return newNode;
-    }
-
-    Node* temp = head;
-    int count = 1;
-
-    while (temp != nullptr && count < K) {
-        temp = temp->next;
-        count++;
-    }
-
-    if (temp == nullptr) {
-        return head;
+    if (node == nullptr) {
+        return nullptr;
     }
 
     Node* newNode = new Node(X);
 
-    Node* prev = temp->back;
+    Node* prev = node->back;
 
-    newNode->next = temp;
+    newNode->next = node;
     newNode->back = prev;
 
-    prev->next = newNode;
-    temp->back = newNode;
+    if (prev != nullptr) {
+        prev->next = newNode;
+    }
 
-    return head;
+    node->back = newNode;
+
+    return newNode;
 }
 
 void printDLL(Node* head) {
@@ -80,13 +59,21 @@ int main() {
     head->next->next->next = new Node(40);
     head->next->next->next->back = head->next->next;
 
-    cout << "Original DLL: ";
-    printDLL(head);
+    // Given node is 30
+    Node* givenNode = head->next->next;
 
-    head = insertBeforeKth(head, 5, 3);
+    Node* newNode = insertBeforeNode(givenNode, 5);
 
-    cout << "\nAfter insertion: ";
+    // Update head if insertion happened before head
+    if (newNode->back == nullptr) {
+        head = newNode;
+    }
+
+    cout << "After insertion: ";
     printDLL(head);
 
     return 0;
 }
+// Complexity	Value
+// Time	O(1)
+// Auxiliary Space	O(1)
