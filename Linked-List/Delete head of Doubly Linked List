@@ -1,0 +1,65 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+class Node {
+public:
+    int data;
+    Node* next;
+    Node* back;
+
+    Node(int val) {
+        data = val;
+        next = nullptr;
+        back = nullptr;
+    }
+};
+
+Node* deleteHead(Node* head) {
+
+    if (head == nullptr) {
+        return nullptr;
+    }
+
+    Node* temp = head;
+
+    head = head->next;
+
+    if (head != nullptr) {
+        head->back = nullptr;
+    }
+
+    delete temp;
+
+    return head;
+}
+
+void printDLL(Node* head) {
+    Node* temp = head;
+
+    while (temp != nullptr) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+}
+
+int main() {
+
+    Node* head = new Node(10);
+
+    head->next = new Node(20);
+    head->next->back = head;
+
+    head->next->next = new Node(30);
+    head->next->next->back = head->next;
+
+    cout << "Original DLL: ";
+    printDLL(head);
+
+    head = deleteHead(head);
+
+    cout << "\nAfter deletion: ";
+    printDLL(head);
+
+    return 0;
+}
