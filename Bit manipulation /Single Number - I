@@ -30,3 +30,6 @@ int main() {
 
     return 0;
 }
+// Complexity	    Value
+// Time	            O(n)
+// Auxiliary Space	O(1)
