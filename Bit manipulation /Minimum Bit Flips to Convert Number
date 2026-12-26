@@ -30,3 +30,7 @@ int main() {
 
     return 0;
 }
+// Complexity Analysis
+// Approach	                Time	    Space
+// Right shift and count	O(log n)	O(1)
+// Brian Kernighan's	    O(k)	    O(1)
