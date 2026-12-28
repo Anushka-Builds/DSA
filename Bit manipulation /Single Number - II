@@ -44,3 +44,6 @@ int main() {
 
     return 0;
 }
+// Complexity	    Value	            Reason
+// Time	            O(32 × n) = O(n)	Check 32 bits for every element
+// Auxiliary Space	O(1)	            Only a few variables
