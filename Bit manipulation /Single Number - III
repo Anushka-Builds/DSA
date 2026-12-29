@@ -1,0 +1,54 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> singleNumber(vector<int>& arr) {
+
+    int XOR = 0;
+
+    for (int i = 0; i < arr.size(); i++) {
+        XOR = XOR ^ arr[i];
+    }
+
+    unsigned int bit = static_cast<unsigned int>(XOR);
+    bit = bit & (0u - bit);
+
+    int num1 = 0;
+    int num2 = 0;
+
+    for (int i = 0; i < arr.size(); i++) {
+
+        if (static_cast<unsigned int>(arr[i]) & bit) {
+            num1 = num1 ^ arr[i];
+        }
+        else {
+            num2 = num2 ^ arr[i];
+        }
+    }
+
+    return {num1, num2};
+}
+
+int main() {
+
+    int n;
+
+    cout << "Enter array size: ";
+    cin >> n;
+
+    vector<int> arr(n);
+
+    cout << "Enter array elements: ";
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    vector<int> ans = singleNumber(arr);
+
+    cout << "The two single numbers are: ";
+
+    cout << ans[0] << " " << ans[1];
+
+    return 0;
+}
